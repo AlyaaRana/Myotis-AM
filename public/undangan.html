@@ -1,0 +1,240 @@
+<!doctype html>
+<html lang="id">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>Syukuran Wisuda Raka Pratama</title>
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,500;0,600;1,500&family=Pinyon+Script&family=Jost:wght@300;400;500&display=swap" rel="stylesheet">
+
+<style>
+:root{--wine:#3b0d1c;--deep:#1d060e;--gold:#d9b776;--ivory:#f5ead9}
+*{box-sizing:border-box;margin:0;padding:0}
+body{background:#0d0306;color:var(--ivory);font:300 16px/1.75 Jost,sans-serif;text-align:center}
+body.kunci{overflow:hidden}
+main{max-width:440px;margin:auto;background:var(--wine);overflow:hidden;box-shadow:0 0 90px #000}
+section{padding:88px 30px;position:relative}
+h2{font:italic 500 2.6rem/1.1 'Cormorant Garamond',serif;margin-bottom:22px}
+.foil{font-family:'Pinyon Script',cursive;font-weight:400;line-height:1.15;background:linear-gradient(105deg,#a67c3d 20%,#fff0c2 40%,#c29350 55%,#f7dfa0 75%,#a67c3d);background-size:250% 100%;-webkit-background-clip:text;background-clip:text;color:transparent;padding:0 .15em;animation:kilau 6s linear infinite}
+@keyframes kilau{from{background-position:100% 0}to{background-position:-150% 0}}
+.garis{display:flex;align-items:center;justify-content:center;gap:12px;margin:22px 0;color:var(--gold)}
+.garis::before,.garis::after{content:"";width:64px;height:1px;background:linear-gradient(90deg,transparent,var(--gold))}
+.garis::after{scale:-1 1}
+.btn{display:inline-block;margin:8px 4px 0;padding:11px 26px;border-radius:99px;border:1px solid var(--gold);background:none;color:inherit;font:400 .95rem Jost,sans-serif;text-decoration:none;cursor:pointer;transition:.25s}
+.btn:hover,.btn.isiwarna{background:var(--gold);color:var(--deep)}
+
+/* sampul */
+#sampul{position:fixed;inset:0;z-index:10;display:grid;place-items:center;padding:24px}
+#sampul>i{position:absolute;top:0;bottom:0;width:50%;background:repeating-linear-gradient(45deg,#d9b7760d 0 1px,transparent 1px 16px),radial-gradient(circle at 100% 50%,#541428,var(--deep) 75%);transition:transform 1.5s .25s cubic-bezier(.75,0,.2,1)}
+#sampul>i:first-child{left:0;border-right:1px solid var(--gold)}
+#sampul>i:nth-child(2){right:0;border-left:1px solid var(--gold);scale:1}
+.kartu{position:relative;width:min(320px,100%);padding:60px 28px 44px;border:1px solid var(--gold);border-radius:180px 180px 8px 8px;background:var(--deep);box-shadow:0 30px 80px #000a;transition:.5s}
+.kartu::before,.bingkai::before{content:"";position:absolute;inset:9px;border:1px solid #d9b77655;border-radius:inherit;pointer-events:none}
+.kartu .foil{font-size:5rem}
+.segel{width:92px;height:92px;margin-top:22px;border:0;border-radius:50%;cursor:pointer;font:2.5rem 'Pinyon Script';color:#4a2a0c;background:radial-gradient(circle at 35% 30%,#ffe9ae,#c49244 58%,#83581f);box-shadow:0 0 0 6px #b4863a44,0 14px 30px #000a;animation:napas 2.2s ease-in-out infinite}
+@keyframes napas{50%{scale:1.07}}
+.buka>i:first-child{transform:translateX(-101%)}
+.buka>i:nth-child(2){transform:translateX(101%)}
+.buka .kartu{opacity:0;scale:1.08}
+#sampul.buka{visibility:hidden;pointer-events:none;transition:visibility 0s 1.8s}
+
+/* hero */
+.hero{min-height:100svh;padding-block:56px;background:radial-gradient(100% 60% at 50% 30%,#64192f,transparent)}
+.hero .foil{font-size:clamp(3.6rem,17vw,4.8rem)}
+.bingkai{position:relative;width:250px;height:330px;margin:26px auto;padding:16px;border:1px solid var(--gold);border-radius:150px 150px 8px 8px;box-shadow:0 30px 60px #0009,0 0 60px #d9b77630}
+.potret{height:100%;border-radius:140px 140px 4px 4px;background:linear-gradient(#7c2741,#260810) center/cover;display:grid;place-items:center;font:8rem 'Pinyon Script';color:var(--gold)}
+.tgl{font:500 1.5rem 'Cormorant Garamond',serif;letter-spacing:.04em}
+
+.krem{background:var(--ivory);color:var(--wine);border-radius:220px 220px 0 0;padding-top:110px}
+.krem .garis{color:#8c6427}
+.kutip{font:italic 500 1.55rem/1.5 'Cormorant Garamond',serif}
+
+.cd{display:grid;grid-template-columns:repeat(4,1fr);gap:8px;margin-bottom:22px}
+.cd div{border:1px solid #d9b77666;border-radius:99px;padding:16px 0;font-size:.8rem}
+.cd b{display:block;font:600 2rem/1.1 'Cormorant Garamond',serif;color:var(--gold);font-variant-numeric:tabular-nums}
+
+.acara{list-style:none;text-align:left;margin:8px 0 28px}
+.acara li{position:relative;padding:0 0 30px 34px;border-left:1px solid #8c642766;margin-left:8px}
+.acara li:last-child{border-color:transparent;padding-bottom:0}
+.acara li::before{content:"";position:absolute;left:-6px;top:9px;width:11px;height:11px;rotate:45deg;background:#8c6427}
+.acara b{display:block;font:600 1.6rem/1.2 'Cormorant Garamond',serif}
+
+.galeri{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+.galeri img{width:100%;height:220px;object-fit:cover;border-radius:90px 90px 6px 6px;border:1px solid var(--gold)}
+.galeri img:first-child{grid-column:1/3;height:260px;border-radius:200px 200px 6px 6px}
+
+input,textarea{width:100%;margin-bottom:10px;padding:13px 16px;border-radius:12px;border:1px solid #d9b77655;background:#0004;color:var(--ivory);font:300 1rem Jost,sans-serif}
+input::placeholder,textarea::placeholder{color:#f5ead988}
+#ucapan{margin-top:22px;text-align:left;display:grid;gap:10px}
+#ucapan p{background:#ffffff0d;border-left:2px solid var(--gold);padding:10px 14px;border-radius:4px;overflow-wrap:anywhere}
+
+#musik{position:fixed;right:16px;bottom:16px;z-index:5;width:46px;height:46px;border-radius:50%;border:1px solid var(--gold);background:var(--deep);color:var(--gold);font-size:1.2rem;cursor:pointer}
+#musik.main{animation:putar 4s linear infinite}
+@keyframes putar{to{rotate:1turn}}
+.emas{position:fixed;top:-12px;z-index:20;width:5px;height:9px;background:#f0d18c;pointer-events:none}
+
+.muncul{opacity:0;translate:0 36px;transition:opacity 1s,translate 1s cubic-bezier(.16,1,.3,1)}
+.muncul.ada{opacity:1;translate:0}
+[hidden]{display:none!important}
+@media(prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
+/* hero muat satu layar */
+.hero{height:100svh;min-height:540px;padding:3svh 24px 84px;display:flex;flex-direction:column;align-items:center;justify-content:center}
+.hero .foil{font-size:min(17vw,4.8rem,9svh);line-height:1.2}
+.hero .bingkai{flex:1;min-height:0;max-height:330px;width:auto;aspect-ratio:3/4;margin:2svh 0;padding:10px}
+.hero .potret{font-size:min(8rem,14svh)}
+
+/* petunjuk geser */
+.geser{position:absolute;left:50%;bottom:14px;translate:-50% 0;display:grid;justify-items:center;gap:8px;color:var(--gold);font-size:.8rem;text-decoration:none;white-space:nowrap;transition:opacity .4s}
+.geser i{width:10px;height:10px;border:solid var(--gold);border-width:0 2px 2px 0;rotate:45deg;animation:ajak 1.4s ease-in-out infinite}
+@keyframes ajak{50%{translate:0 7px}}
+.geser.hilang{opacity:0;pointer-events:none}
+</style>
+</head>
+<body class="kunci">
+
+<div id="sampul"><i></i><i></i>
+  <div class="kartu">
+    <p>Kepada Yth.</p>
+    <h2 id="tamu">Tamu Istimewa</h2>
+    <div class="foil">Raka</div>
+    <button class="segel" id="segel" aria-label="Buka undangan">R</button>
+    <p style="margin-top:18px;font-size:.82rem">Sentuh segel untuk membuka</p>
+  </div>
+</div>
+
+<main>
+  <section class="hero">
+    <p>Syukuran wisuda</p>
+    <h1 class="foil">Raka Pratama</h1>
+    <div class="bingkai"><div class="potret" id="potret">R</div></div>
+    <p class="tgl">Sabtu, 16 Januari 2027</p>
+    <a class="geser" id="geser" href="#isi">Geser ke bawah<i></i></a>
+  </section>
+
+  <section class="krem" id="isi">
+    <p class="kutip muncul">Satu bab selesai, berkat doa dan dukungan orang-orang baik. Malam ini aku ingin merayakannya bersamamu.</p>
+    <div class="garis muncul">✦</div>
+    <p class="muncul">Raka Pratama, S.Kom.</p>
+  </section>
+
+  <section>
+    <h2 class="muncul">Menuju hari bahagia</h2>
+    <div class="cd muncul"><div><b id="d">0</b>hari</div><div><b id="h">0</b>jam</div><div><b id="m">0</b>menit</div><div><b id="s">0</b>detik</div></div>
+    <a class="btn muncul" target="_blank" rel="noopener" href="https://calendar.google.com/calendar/render?action=TEMPLATE&text=Syukuran+Wisuda+Raka&dates=20270116T120000Z/20270116T150000Z&location=The+Atrium+Hall">Simpan ke kalender</a>
+  </section>
+
+  <section class="krem">
+    <h2 class="muncul">Rangkaian acara</h2>
+    <ul class="acara">
+      <li class="muncul"><b>18.30</b>Registrasi dan welcome drink</li>
+      <li class="muncul"><b>19.00</b>Makan malam bersama</li>
+      <li class="muncul"><b>21.00</b>Toast dan sesi foto</li>
+    </ul>
+    <p class="muncul"><strong>The Atrium Hall</strong><br>Busana: hitam dan emas</p>
+    <a class="btn muncul" target="_blank" rel="noopener" href="https://maps.google.com/?q=Kudus">Lihat peta</a>
+  </section>
+
+  <section id="bagianGaleri" hidden>
+    <h2 class="muncul">Perjalanan</h2>
+    <div class="galeri" id="galeri"></div>
+  </section>
+
+  <section>
+    <h2 class="muncul">Kamu datang, kan?</h2>
+    <form id="rsvp" class="muncul">
+      <input id="nama" placeholder="Nama kamu" maxlength="40" required>
+      <textarea id="pesan" rows="3" placeholder="Ucapan untuk Raka" maxlength="200"></textarea>
+      <button class="btn isiwarna" value="Hadir">Saya hadir</button>
+      <button class="btn" value="Belum bisa hadir">Belum bisa</button>
+    </form>
+    <div id="ucapan" aria-live="polite"></div>
+  </section>
+
+  <section class="krem" style="padding-bottom:64px">
+    <p class="muncul">Sampai bertemu,</p>
+    <div class="foil muncul" style="font-size:4.4rem;filter:brightness(.7)">Raka</div>
+    <p style="margin-top:36px;font-size:.75rem;opacity:.65">Contoh undangan oleh Myotis AM. Data fiktif, RSVP tidak dikirim.</p>
+  </section>
+</main>
+
+<button id="musik" aria-label="Putar atau hentikan musik" hidden>♪</button>
+<audio id="lagu" src="lagu.mp3" loop preload="auto"></audio>
+
+<script>
+const $ = id => document.getElementById(id);
+const diam = matchMedia('(prefers-reduced-motion:reduce)').matches;
+
+const to = new URLSearchParams(location.search).get('to');
+if (to) { $('tamu').textContent = to; $('nama').value = to; }
+
+// foto opsional: raka.jpg
+const foto = new Image();
+foto.onload = () => { $('potret').style.backgroundImage = 'url(raka.jpg)'; $('potret').textContent = ''; };
+foto.src = 'raka.jpg';
+
+// galeri opsional: galeri1.jpg, galeri2.jpg, galeri3.jpg
+[1, 2, 3].forEach(n => {
+  const g = new Image();
+  g.alt = 'Foto Raka ' + n;
+  g.style.order = n;
+  g.onload = () => { $('galeri').append(g); $('bagianGaleri').hidden = false; };
+  g.src = `galeri${n}.jpg`;
+});
+
+function hitung() {
+  const x = Math.max(0, new Date('2027-01-16T19:00:00+07:00') - Date.now()) / 1000;
+  $('d').textContent = Math.floor(x / 86400);
+  $('h').textContent = Math.floor(x / 3600) % 24;
+  $('m').textContent = Math.floor(x / 60) % 60;
+  $('s').textContent = Math.floor(x % 60);
+}
+hitung();
+setInterval(hitung, 1000);
+
+function serpihan() {
+  if (diam) return;
+  for (let n = 0; n < 80; n++) {
+    const e = document.createElement('i');
+    e.className = 'emas';
+    e.style.left = Math.random() * 100 + 'vw';
+    document.body.append(e);
+    e.animate(
+      [{ transform: 'none' }, { transform: `translate(${Math.random() * 120 - 60}px,105vh) rotate(${Math.random() * 900}deg)`, opacity: 0 }],
+      { duration: 2400 + Math.random() * 2400, delay: 700 + Math.random() * 900, fill: 'both' }
+    ).onfinish = () => e.remove();
+  }
+}
+
+const lagu = $('lagu'), musik = $('musik');
+lagu.onplay = () => { musik.hidden = false; musik.classList.add('main'); };
+lagu.onpause = () => musik.classList.remove('main');
+musik.onclick = () => lagu.paused ? lagu.play() : lagu.pause();
+
+$('segel').onclick = () => {
+  $('sampul').classList.add('buka');
+  document.body.classList.remove('kunci');
+  lagu.play().catch(() => {});
+  serpihan();
+  // animasi isi mulai setelah sampul terbuka
+  setTimeout(() => {
+    const io = new IntersectionObserver(list => list.forEach(x => {
+      if (x.isIntersecting) { x.target.classList.add('ada'); io.unobserve(x.target); }
+    }), { threshold: .2 });
+    document.querySelectorAll('.muncul').forEach(el => io.observe(el));
+  }, 800);
+};
+
+$('rsvp').onsubmit = e => {
+  e.preventDefault();
+  const p = document.createElement('p');
+  const b = document.createElement('strong');
+  b.textContent = `${$('nama').value} · ${e.submitter.value}`;
+  p.append(b, document.createElement('br'), $('pesan').value || 'Selamat ya!');
+  $('ucapan').prepend(p);
+  $('pesan').value = '';
+  if (e.submitter.value === 'Hadir') serpihan();
+};
+
+addEventListener('scroll', () => $('geser').classList.toggle('hilang', scrollY > 40));
+</script>
+</body>
+</html>

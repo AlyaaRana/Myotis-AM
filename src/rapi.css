@@ -1,0 +1,202 @@
+/* Desain asli dipertahankan; ini hanya mengurangi hiasan yang generik */
+:root{--mono:var(--sans);--r:16px}
+body{font-variant-numeric:tabular-nums}
+.hero{background:var(--bg)}
+.btn,.seg,.seg button,.lang-sw,.lang-sw button,.track-pills,.track-pills button{border-radius:10px}
+.btn:hover,.pf-tile:hover{transform:none}
+.step-lbl,.rec-top,.cafe-hero small{text-transform:none;letter-spacing:0;font-size:.85rem}
+.b-card,.cmp-card,.receipt,.form-card{border-radius:var(--r);box-shadow:none}
+.pdf-mock{filter:none;transform:none}
+.step-c{background:none;border:0;border-top:1px solid var(--line2);border-radius:0;padding:16px 0}
+.steps{gap:28px}
+/* watermark logo di hero */
+.hero{overflow:hidden}
+.hero::before{
+  content:"";
+  position:absolute;
+  inset:0;
+  background:url(/logo.png) no-repeat left -280px center / 1100px;
+  opacity:.06;
+  mix-blend-mode:screen;
+  pointer-events:none;
+}
+:root[data-theme=light] .hero::before{display:none}
+
+/* perbaiki kartu "Kopi Loka" yang terpotong */
+.app-body > *{flex-shrink:0}
+@media (min-width:921px){
+  .hero{padding-block:28px}
+  .hero h1{font-size:clamp(2.6rem,min(5.4vw,9.5vh),4.4rem)}
+  .hero .stat-row{margin-top:20px;padding-top:14px}
+}
+@media (min-width:921px) and (max-height:760px){
+  .phone{zoom:.8}
+}
+
+/* warna tombol aktif ikut demo yang dipilih */
+.hero:has(.phone[data-k=pelajar]){--accent:#7aa2ff;--on:#061129}
+.hero:has(.phone[data-k=umum]){--accent:#e59ab5;--on:#1b0c13}
+
+.p-sheet .bubble,.reply{padding:10px 12px;border-radius:14px}
+.p-sheet .bubble{background:#d9fdd3;margin-left:28px}
+.reply{background:#fff;margin-right:40px;font-size:.78rem;animation:balas .25s ease-out}
+.reply small{display:block;opacity:.55;font-size:.65rem}
+@keyframes balas{from{opacity:0;translate:0 8px}}
+
+.nempel{
+  position:absolute;right:0;bottom:24px;width:104px;
+  display:grid;gap:8px;justify-items:center;padding:0;
+  background:none;border:0;color:var(--mute);font-size:.75rem;cursor:pointer;
+}
+.nempel img{width:88px;height:88px;padding:6px;background:#fff;border-radius:10px}
+.nempel:hover{color:var(--fg)}
+@media(max-width:1150px){.nempel{display:none}}
+
+/* tombol keranjang tidak terpotong lagi */
+.app-body .cart-bar{position:sticky;bottom:0;z-index:2}
+
+@media (prefers-reduced-motion:no-preference){
+  .ganti{animation:geser .4s ease-out}
+  .app-body>*{animation:geser .3s ease-out}
+  @keyframes geser{from{opacity:0;translate:-18px 0}}
+}
+
+/* ===== tampilan section ===== */
+section h2{font-size:clamp(2.2rem,4.6vw,3.6rem)}
+
+/* PDF vs Link: bedanya dibuat jelas */
+.cmp-card.old{opacity:.65}
+.cmp-card.old .pdf-mock{rotate:-2deg}
+.cmp-card.old .pdf-mock::after{content:"“Harganya berapa, kak?”";justify-self:end;background:var(--card2);padding:6px 12px;border-radius:12px 12px 2px 12px;font-size:.8rem}
+.cmp-card.new{background:linear-gradient(160deg,color-mix(in srgb,var(--accent) 12%,var(--card)),var(--card) 60%)}
+
+/* kartu karya */
+.b-card{transition:border-color .2s}
+.b-card:hover{border-color:var(--accent)}
+.kb-step{height:7px}
+.mini-pass{padding:22px}
+.mini-pass b{font-size:1.6rem}
+
+/* estimasi */
+.tier-btn[aria-pressed=true]{box-shadow:inset 0 0 0 1px var(--accent)}
+.rec-price{color:var(--accent)}
+
+/* langkah & FAQ */
+.step-c{position:relative;border-top-color:var(--line)}
+.step-c::before{content:"";position:absolute;top:-1px;left:0;width:100%;height:2px;background:var(--accent);transform-origin:left}
+summary{transition:color .2s,padding .2s}
+summary:hover{color:var(--accent);padding-left:8px}
+
+/* ===== animasi saat scroll ===== */
+@media (prefers-reduced-motion:no-preference){
+@supports (animation-timeline:view()){
+  /* garis progres di bawah header */
+  header::after{content:"";position:absolute;left:0;bottom:-1px;width:100%;height:2px;background:var(--accent);transform-origin:left;animation:isi linear;animation-timeline:scroll()}
+
+  .sec-head,#faq h2,.brief-grid>div,details{animation:naik both;animation-timeline:view();animation-range:entry 0% entry 90%}
+  .cmp-card.old{animation:dariKiri both;animation-timeline:view();animation-range:entry 0% entry 80%}
+  .cmp-card.new,.form-card{animation:dariKanan both;animation-timeline:view();animation-range:entry 0% entry 80%}
+
+  /* muncul bergantian */
+  .b-card,.tier-btn,.step-c{animation:naik both;animation-timeline:view();animation-range:entry 0% entry 70%}
+  :is(.b-card,.tier-btn,.step-c):nth-child(2){animation-range:entry 10% entry 85%}
+  :is(.b-card,.tier-btn,.step-c):nth-child(n+3){animation-range:entry 20% entry 100%}
+  .step-c::before{animation:isi both;animation-timeline:view();animation-range:entry 30% cover 40%}
+
+  /* section berikutnya terbuka seperti tirai */
+  section.alt{animation:tirai both;animation-timeline:view();animation-range:entry 0% entry 35%}
+}
+}
+@keyframes naik{from{opacity:0;translate:0 56px}}
+@keyframes dariKiri{from{opacity:0;translate:-80px 0}}
+@keyframes dariKanan{from{opacity:0;translate:80px 0}}
+@keyframes isi{from{scale:0 1}}
+@keyframes tirai{from{clip-path:inset(0 6% round 32px)}to{clip-path:inset(0 0 round 0)}}
+
+/* judul besar */
+section:not(.hero) h2{font-size:clamp(2.8rem,7.5vw,6.2rem);line-height:.95}
+
+/* karya: tampil sekaligus */
+#work{padding-block:56px}
+#work h2{font-size:clamp(2.2rem,4.6vw,3.6rem)}
+
+@media (min-width:981px){
+  #work .bento{grid-template-columns:1.25fr 1fr;grid-template-rows:auto auto}
+  #work .b-card{padding:24px;gap:14px}
+  #work .b-card:first-child{grid-row:1/3}
+  #work .b-card:first-child h3{font:700 2.2rem/1.1 var(--serif)}
+  #work .b-card:first-child .kb-box{margin-block:auto;zoom:1.1}
+}
+
+#work .b-card:nth-child(2){background:#10231b;--fg:#f2f7f4;color:var(--fg)}
+#work .b-card:nth-child(3){background:#2a101d;--fg:#fdf3f6;color:var(--fg)}
+
+/* pembuka */
+@media (prefers-reduced-motion:no-preference){
+  body::before,body::after{
+    content:"";position:fixed;inset:0;pointer-events:none;
+    clip-path:polygon(0 0,100% 0,100% 100%,50% 140%,0 100%);
+  }
+  body::before{
+    z-index:101;
+    background:#07080c url(/logo.png) center/min(620px,130vw) no-repeat;
+    animation:logoMasuk .9s cubic-bezier(.16,1,.3,1) both,
+      sayap 1s 1.1s cubic-bezier(.7,0,.2,1) forwards;
+  }
+  body::after{
+    z-index:100;background:#e0be78;
+    animation:sayap 1s 1.24s cubic-bezier(.7,0,.2,1) forwards;
+  }
+
+  /* isi halaman menyusul */
+  header{animation:turun .8s 1.6s cubic-bezier(.16,1,.3,1) backwards}
+  .hero-grid{animation:muncul 1.1s 1.45s cubic-bezier(.16,1,.3,1) backwards}
+  .hero .row{animation:muncul .8s 1.7s cubic-bezier(.16,1,.3,1) backwards}
+  .hero .track-pills{animation:muncul .8s 1.82s cubic-bezier(.16,1,.3,1) backwards}
+  .hero .stat-row{animation:muncul .8s 1.94s cubic-bezier(.16,1,.3,1) backwards}
+}
+@keyframes logoMasuk{from{background-size:min(780px,165vw)}}
+@keyframes sayap{to{clip-path:polygon(0 0,100% 0,100% -40%,50% 0,0 -40%);visibility:hidden}}
+@keyframes muncul{from{opacity:0;translate:0 70px}}
+@keyframes turun{from{opacity:0;translate:0 -100%}}
+
+/* perbaikan tampilan HP */
+html,body{overflow-x:hidden;overflow-x:clip}
+main section{overflow-x:clip}
+.hero-grid>*{min-width:0}
+
+@media (max-width:920px){
+  .hero-grid{grid-template-columns:minmax(0,1fr)}
+  /* di HP, muncul dari bawah saja */
+  .cmp-card.old,.cmp-card.new,.form-card{animation-name:naik}
+  .hero::before{background-position:center bottom;background-size:140%}
+}
+
+@media (max-width:560px){
+  section:not(.hero) h2{font-size:clamp(2.2rem,11vw,3rem)}
+  .hero .row .btn{flex:1}
+  .hero .track-pills{display:flex}
+  .track-pills button{flex:1;justify-content:center}
+  .phone{max-width:100%}
+  .dev-bar{font-size:.7rem}
+}
+
+/* pratinjau undangan di kartu karya */
+#work .b-card .intip{
+  display:block;position:relative;overflow:hidden;
+  width:180px;height:320px;margin:0 auto;
+  border:5px solid #3d4252;border-radius:26px;background:#1d060e;
+  transition:rotate .25s,scale .25s;
+}
+#work .b-card .intip:hover{rotate:-2deg;scale:1.04}
+.intip iframe{
+  position:absolute;top:0;left:0;width:340px;height:620px;border:0;
+  transform:scale(.5);transform-origin:0 0;pointer-events:none;
+}
+.ulasan{display:grid;grid-template-columns:.8fr 1.2fr;gap:48px;align-items:start}
+.skor{font:700 7rem/1 var(--serif);color:var(--accent);margin-top:16px}
+.skor small{font-size:2rem;color:var(--mute)}
+.ulasan figure{margin:0;padding:28px 0;border-top:1px solid var(--line2)}
+.ulasan blockquote{margin:0 0 14px;font:500 1.55rem/1.45 var(--serif)}
+.ulasan figcaption{color:var(--mute);font-size:.9rem}
+@media(max-width:760px){.ulasan{grid-template-columns:1fr;gap:24px}.ulasan blockquote{font-size:1.25rem}}
